@@ -1,0 +1,26 @@
+# PostgreSQL, e.g. from compose.yaml (docker compose up -d).
+spring:
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/timedeposits
+    username: timedeposits
+    password: timedeposits
+  # Flyway only speaks JDBC, so it gets its own connection settings for the migrations at startup.
+  flyway:
+    url: jdbc:postgresql://localhost:5432/timedeposits
+    user: timedeposits
+    password: timedeposits
+    locations: classpath:db/migration,classpath:db/seed
+
+time-deposits:
+  update:
+    # Deposits per page; each page is updated in its own transaction.
+    page-size: 1000
+  worker:
+    # Set to false on instances that should only serve the API.
+    enabled: true
+    # Pages one instance updates at the same time. Each holds a connection; the R2DBC pool has 10 by default.
+    concurrency: 4
+    # How often an idle instance checks for new work.
+    poll-interval: 2s
+    # A page that fails this many times is marked FAILED instead of being retried.
+    max-attempts: 3

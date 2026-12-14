@@ -1,0 +1,9 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: timedeposits
+      POSTGRES_USER: timedeposits
+      POSTGRES_PASSWORD: timedeposits
+    ports:
+      - "5432:5432"
